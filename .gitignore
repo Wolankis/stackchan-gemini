@@ -1,0 +1,25 @@
+# Python / Bridge
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+bridge/.env
+bridge/config/nfc_profiles.yaml
+*.egg-info/
+dist/
+
+# ESP-IDF / Firmware build artifacts & fetched repos
+firmware/build/
+firmware/build-*/
+firmware/managed_components/
+firmware/components/
+firmware/xiaozhi-esp32/
+firmware/sdkconfig
+firmware/sdkconfig.old
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

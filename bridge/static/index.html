@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackChan × Gemini Live — Simulador & Panel</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --err: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.err { background: var(--err); }
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stackchan-shell {
+      position: relative;
+      width: 320px;
+      height: 240px;
+      margin: 0 auto 14px auto;
+      border-radius: 18px;
+      background: #000;
+      border: 6px solid #2b3240;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.2);
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    #avatarCanvas { width: 100%; height: 100%; display: block; }
+    .subtitle {
+      position: absolute;
+      left: 8px; right: 8px; bottom: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+      min-height: 24px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    button {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: #1f6feb; border-color: #388bfd; }
+    button.danger { background: #b62324; border-color: #f85149; }
+    input[type="text"] {
+      flex: 1;
+      background: #0d1117;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .metric {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .metric span { display: block; color: var(--muted); font-size: 0.72rem; }
+    .metric strong { font-size: 0.95rem; }
+    #log {
+      height: 280px;
+      overflow-y: auto;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .cam-preview {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      background: #000;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StackChan × Gemini Live Bridge</h1>
+    <div class="row" style="margin:0;">
+      <span class="badge"><span id="healthDot" class="dot"></span><span id="healthText">Comprobando servidor...</span></span>
+      <span class="badge"><span id="simDot" class="dot"></span><span id="simText">Simulador desconectado</span></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Simulador StackChan</h2>
+      <div id="shell" class="stackchan-shell">
+        <canvas id="avatarCanvas" width="320" height="240"></canvas>
+        <div id="subtitle" class="subtitle">Pulsa «Conectar Simulador» para empezar</div>
+      </div>
+
+      <div class="telemetry">
+        <div class="metric"><span>Emoción</span><strong id="mEmotion">neutral</strong></div>
+        <div class="metric"><span>Cabeza (Y/P)</span><strong id="mHead">0° / 0°</strong></div>
+        <div class="metric"><span>Estado</span><strong id="mState">idle</strong></div>
+      </div>
+
+      <div class="row">
+        <button id="btnConnect" class="primary">Conectar Simulador</button>
+        <button id="btnMic">Micrófono: OFF</button>
+        <button id="btnSnap">Enviar Foto Webcam</button>
+      </div>
+
+      <h2>Sensores Físicos (Simular)</h2>
+      <div class="row">
+        <button onclick="sendSensor({sensor:'head_touch',gesture:'swipe_forward'})">Acariciar cabeza</button>
+        <button onclick="sendSensor({sensor:'imu',event:'shake'})">Agitar (IMU)</button>
+        <button onclick="sendSensor({sensor:'imu',event:'pickup'})">Levantar</button>
+        <button onclick="sendSensor({sensor:'nfc',uid:'04:A1:B2:C3:D4:E5:F6',tag_type:'ISO14443A'})">NFC Inglés</button>
+        <button onclick="sendSensor({sensor:'nfc',uid:'04:11:22:33:44:55:66',tag_type:'ISO14443A'})">NFC Noche</button>
+      </div>
+
+      <video id="webcam" autoplay playsinline muted style="display:none;"></video>
+      <img id="camImg" class="cam-preview" alt="Último frame de cámara" />
+    </section>
+
+    <section class="card">
+      <h2>Interacción y Registro en Tiempo Real</h2>
+      <div class="row">
+        <input id="promptInput" type="text" placeholder="Escribe un mensaje de prueba a Gemini (o usa el micrófono)..." />
+        <button id="btnSendText" class="primary">Enviar</button>
+      </div>
+
+      <h2>Pruebas rápidas de hardware</h2>
+      <div class="row">
+        <button onclick="applyLocalCmd({type:'set_emotion',emotion:'happy'})">Feliz</button>
+        <button onclick="applyLocalCmd({type:'set_emotion',emotion:'doubt'})">Dudoso</button>
+        <button onclick="applyLocalCmd({type:'set_emotion',emotion:'sleepy'})">Dormido</button>
+        <button onclick="applyLocalCmd({type:'set_led_color',r:0,g:168,b:120,effect:'solid'})">LED Verde</button>
+        <button onclick="applyLocalCmd({type:'set_led_color',r:168,g:50,b:140,effect:'breath'})">LED Rosa</button>
+      </div>
+
+      <h2>Consola de Protocolo & Tool Calls</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+
+  <script>
+    const logEl = document.getElementById('log');
+    const shellEl = document.getElementById('shell');
+    const subtitleEl = document.getElementById('subtitle');
+    const canvas = document.getElementById('avatarCanvas');
+    const ctx = canvas.getContext('2d');
+    const camImg = document.getElementById('camImg');
+
+    let ws = null;
+    let audioCtx = null;
+    let micStream = null;
+    let micProcessor = null;
+    let micActive = false;
+    let nextPlayTime = 0;
+
+    const avatarState = {
+      emotion: 'neutral',
+      yaw: 0,
+      pitch: 0,
+      mouthOpen: 0,
+      led: [0, 120, 168],
+      blink: false,
+    };
+
+    function addLog(tag, msg) {
+      const line = document.createElement('div');
+      const ts = new Date().toLocaleTimeString();
+      line.textContent = `[${ts}] [${tag}] ${typeof msg === 'string' ? msg : JSON.stringify(msg)}`;
+      logEl.appendChild(line);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function drawAvatar() {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, 320, 240);
+
+      const dx = Math.max(-26, Math.min(26, avatarState.yaw * 0.45));
+      const dy = Math.max(-20, Math.min(18, -avatarState.pitch * 0.35));
+
+      ctx.strokeStyle = '#fff';
+      ctx.fillStyle = '#fff';
+      ctx.lineWidth = 4;
+
+      // Eyes
+      const lx = 105 + dx, rx = 215 + dx, ey = 95 + dy;
+      if (avatarState.blink || avatarState.emotion === 'sleepy') {
+        ctx.beginPath();
+        ctx.moveTo(lx - 14, ey); ctx.lineTo(lx + 14, ey);
+        ctx.moveTo(rx - 14, ey); ctx.lineTo(rx + 14, ey);
+        ctx.stroke();
+      } else if (avatarState.emotion === 'happy') {
+        ctx.beginPath();
+        ctx.arc(lx, ey + 4, 13, Math.PI, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(rx, ey + 4, 13, Math.PI, 0);
+        ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(lx, ey, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(rx, ey, 11, 0, Math.PI * 2); ctx.fill();
+        if (avatarState.emotion === 'angry') {
+          ctx.beginPath();
+          ctx.moveTo(lx - 16, ey - 18); ctx.lineTo(lx + 14, ey - 8);
+          ctx.moveTo(rx + 16, ey - 18); ctx.lineTo(rx - 14, ey - 8);
+          ctx.stroke();
+        } else if (avatarState.emotion === 'doubt') {
+          ctx.beginPath();
+          ctx.moveTo(lx - 16, ey - 16); ctx.lineTo(lx + 14, ey - 16);
+          ctx.moveTo(rx - 14, ey - 22); ctx.lineTo(rx + 16, ey - 14);
+          ctx.stroke();
+        }
+      }
+
+      // Mouth
+      const mx = 160 + dx, my = 152 + dy;
+      const openH = Math.max(4, Math.min(34, avatarState.mouthOpen * 36));
+      if (avatarState.mouthOpen > 0.08) {
+        ctx.beginPath();
+        ctx.roundRect(mx - 20, my - openH / 2, 40, openH, 10);
+        ctx.fill();
+      } else if (avatarState.emotion === 'sad') {
+        ctx.beginPath();
+        ctx.arc(mx, my + 12, 16, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+      } else if (avatarState.emotion === 'happy') {
+        ctx.beginPath();
+        ctx.arc(mx, my - 4, 16, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(mx - 18, my); ctx.lineTo(mx + 18, my);
+        ctx.stroke();
+      }
+
+      avatarState.mouthOpen *= 0.82;
+      requestAnimationFrame(drawAvatar);
+    }
+    setInterval(() => {
+      avatarState.blink = true;
+      setTimeout(() => { avatarState.blink = false; }, 130);
+    }, 3800);
+    requestAnimationFrame(drawAvatar);
+
+    function applyLocalCmd(msg) {
+      if (msg.type === 'set_emotion') {
+        avatarState.emotion = msg.emotion || 'neutral';
+        document.getElementById('mEmotion').textContent = avatarState.emotion;
+      } else if (msg.type === 'set_head_angles') {
+        if (typeof msg.yaw === 'number') avatarState.yaw = msg.yaw;
+        if (typeof msg.pitch === 'number') avatarState.pitch = msg.pitch;
+        document.getElementById('mHead').textContent = `${avatarState.yaw}° / ${avatarState.pitch}°`;
+        shellEl.style.transform = `perspective(500px) rotateY(${avatarState.yaw * 0.25}deg) rotateX(${avatarState.pitch * 0.2}deg)`;
+      } else if (msg.type === 'set_led_color') {
+        avatarState.led = [msg.r || 0, msg.g || 0, msg.b || 0];
+        const scale = (v) => Math.min(255, Math.round(v * 255 / 168));
+        shellEl.style.boxShadow = `0 0 32px rgb(${scale(msg.r||0)}, ${scale(msg.g||0)}, ${scale(msg.b||0)})`;
+      } else if (msg.type === 'state') {
+        document.getElementById('mState').textContent = msg.state || 'idle';
+        if (msg.message) subtitleEl.textContent = msg.message;
+      } else if (msg.type === 'speech_text') {
+        subtitleEl.textContent = `${msg.role === 'user' ? 'Tú' : 'Gemini'}: ${msg.text}`;
+      } else if (msg.type === 'reminder_alert') {
+        subtitleEl.textContent = `⏰ Recordatorio: ${msg.message}`;
+      } else if (msg.type === 'play_gesture') {
+        addLog('GESTURE', msg.gesture);
+      } else if (msg.type === 'capture_photo') {
+        captureAndSendWebcam();
+      } else if (msg.type === 'get_head_angles' && ws && ws.readyState === 1) {
+        ws.send(JSON.stringify({
+          type: 'head_state',
+          yaw: avatarState.yaw,
+          pitch: avatarState.pitch,
+          call_id: msg.call_id,
+        }));
+      } else if (msg.type === 'audio_clear') {
+        nextPlayTime = audioCtx ? audioCtx.currentTime : 0;
+      }
+    }
+
+    function playPcm24k(bytes) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const count = Math.floor(bytes.byteLength / 2);
+      const buffer = audioCtx.createBuffer(1, count, 24000);
+      const ch = buffer.getChannelData(0);
+      let sumSq = 0;
+      for (let i = 0; i < count; i++) {
+        const v = view.getInt16(i * 2, true) / 32768;
+        ch[i] = v;
+        sumSq += v * v;
+      }
+      avatarState.mouthOpen = Math.min(1, Math.sqrt(sumSq / Math.max(1, count)) * 4.5);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (nextPlayTime < now) nextPlayTime = now + 0.02;
+      src.start(nextPlayTime);
+      nextPlayTime += buffer.duration;
+    }
+
+    function connectSim() {
+      if (ws && ws.readyState === 1) {
+        ws.close();
+        return;
+      }
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(`${proto}://${location.host}/ws/stackchan?device_id=web-simulator`);
+      ws.binaryType = 'arraybuffer';
+      ws.onopen = () => {
+        document.getElementById('simDot').className = 'dot ok';
+        document.getElementById('simText').textContent = 'Simulador conectado';
+        document.getElementById('btnConnect').textContent = 'Desconectar';
+        ws.send(JSON.stringify({
+          type: 'hello',
+          device_id: 'web-simulator',
+          fw_version: 'web-sim-0.1',
+          capabilities: ['audio_pcm24k', 'camera_jpeg', 'servos', 'avatar', 'leds', 'head_touch', 'imu', 'nfc'],
+        }));
+        addLog('WS', 'Conectado al puente Gemini Live');
+      };
+      ws.onclose = () => {
+        document.getElementById('simDot').className = 'dot';
+        document.getElementById('simText').textContent = 'Simulador desconectado';
+        document.getElementById('btnConnect').textContent = 'Conectar Simulador';
+        addLog('WS', 'Desconectado');
+      };
+      ws.onmessage = (ev) => {
+        if (typeof ev.data === 'string') {
+          const msg = JSON.parse(ev.data);
+          addLog('RX', msg);
+          applyLocalCmd(msg);
+        } else {
+          const arr = new Uint8Array(ev.data);
+          if (arr.length > 1 && arr[0] === 0x01) {
+            playPcm24k(arr.subarray(1));
+          }
+        }
+      };
+    }
+
+    async function toggleMic() {
+      if (micActive) {
+        micActive = false;
+        if (micProcessor) micProcessor.disconnect();
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+        document.getElementById('btnMic').textContent = 'Micrófono: OFF';
+        return;
+      }
+      if (!ws || ws.readyState !== 1) connectSim();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const src = audioCtx.createMediaStreamSource(micStream);
+      micProcessor = audioCtx.createScriptProcessor(2048, 1, 1);
+      micProcessor.onaudioprocess = (e) => {
+        if (!micActive || !ws || ws.readyState !== 1) return;
+        const input = e.inputBuffer.getChannelData(0);
+        const frame = new Uint8Array(1 + input.length * 2);
+        frame[0] = 0x01;
+        const dv = new DataView(frame.buffer, 1);
+        for (let i = 0; i < input.length; i++) {
+          const s = Math.max(-1, Math.min(1, input[i]));
+          dv.setInt16(i * 2, s < 0 ? s * 32768 : s * 32767, true);
+        }
+        ws.send(frame.buffer);
+      };
+      src.connect(micProcessor);
+      micProcessor.connect(audioCtx.destination);
+      micActive = true;
+      document.getElementById('btnMic').textContent = 'Micrófono: ON';
+      addLog('MIC', 'Enviando audio PCM 24kHz en vivo');
+    }
+
+    async function captureAndSendWebcam() {
+      if (!ws || ws.readyState !== 1) return;
+      try {
+        const video = document.getElementById('webcam');
+        if (!video.srcObject) {
+          video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
+          await new Promise(r => setTimeout(r, 350));
+        }
+        const c = document.createElement('canvas');
+        c.width = 320; c.height = 240;
+        c.getContext('2d').drawImage(video, 0, 0, 320, 240);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.75));
+        const buf = new Uint8Array(await blob.arrayBuffer());
+        const frame = new Uint8Array(1 + buf.length);
+        frame[0] = 0x02;
+        frame.set(buf, 1);
+        ws.send(frame.buffer);
+        camImg.src = URL.createObjectURL(blob);
+        camImg.style.display = 'block';
+        addLog('CAM', `Frame JPEG enviado (${buf.length} bytes)`);
+      } catch (e) {
+        addLog('CAM', 'No se pudo acceder a la webcam: ' + e.message);
+      }
+    }
+
+    function sendSensor(payload) {
+      if (!ws || ws.readyState !== 1) {
+        addLog('WARN', 'Conecta el simulador primero');
+        return;
+      }
+      const msg = { type: 'sensor', ...payload };
+      ws.send(JSON.stringify(msg));
+      addLog('SENSOR', msg);
+    }
+
+    document.getElementById('btnConnect').onclick = connectSim;
+    document.getElementById('btnMic').onclick = toggleMic;
+    document.getElementById('btnSnap').onclick = captureAndSendWebcam;
+    document.getElementById('btnSendText').onclick = () => {
+      const inp = document.getElementById('promptInput');
+      const text = inp.value.trim();
+      if (!text || !ws || ws.readyState !== 1) return;
+      ws.send(JSON.stringify({ type: 'text_prompt', text }));
+      addLog('USER', text);
+      inp.value = '';
+    };
+    document.getElementById('promptInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnSendText').click();
+    });
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const h = await res.json();
+        document.getElementById('healthDot').className = h.gemini_api_key_configured ? 'dot ok' : 'dot warn';
+        document.getElementById('healthText').textContent = h.gemini_api_key_configured
+          ? `Bridge OK · ${h.model} (${h.voice})`
+          : 'Bridge OK · Falta GEMINI_API_KEY en .env';
+      } catch {
+        document.getElementById('healthDot').className = 'dot err';
+        document.getElementById('healthText').textContent = 'Bridge sin conexión';
+      }
+    }
+    refreshHealth();
+    setInterval(refreshHealth, 10000);
+  </script>
+</body>
+</html>
