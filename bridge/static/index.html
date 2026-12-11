@@ -170,7 +170,7 @@
       <div class="telemetry">
         <div class="metric"><span>Emoción</span><strong id="mEmotion">neutral</strong></div>
         <div class="metric"><span>Cabeza (Y/P)</span><strong id="mHead">0° / 0°</strong></div>
-        <div class="metric"><span>Estado</span><strong id="mState">idle</strong></div>
+        <div class="metric"><span>Estado</span><strong id="mState">en espera</strong></div>
       </div>
 
       <div class="row">
@@ -316,10 +316,27 @@
     }, 3800);
     requestAnimationFrame(drawAvatar);
 
+    const EMOTION_ES = {
+      neutral: 'neutral',
+      happy: 'feliz',
+      angry: 'enfadado',
+      sad: 'triste',
+      doubt: 'dudoso',
+      sleepy: 'dormido',
+    };
+    const STATE_ES = {
+      idle: 'en espera',
+      connecting: 'conectando',
+      listening: 'escuchando',
+      thinking: 'pensando',
+      speaking: 'hablando',
+      error: 'error',
+    };
+
     function applyLocalCmd(msg) {
       if (msg.type === 'set_emotion') {
         avatarState.emotion = msg.emotion || 'neutral';
-        document.getElementById('mEmotion').textContent = avatarState.emotion;
+        document.getElementById('mEmotion').textContent = EMOTION_ES[avatarState.emotion] || avatarState.emotion;
       } else if (msg.type === 'set_head_angles') {
         if (typeof msg.yaw === 'number') avatarState.yaw = msg.yaw;
         if (typeof msg.pitch === 'number') avatarState.pitch = msg.pitch;
@@ -330,7 +347,8 @@
         const scale = (v) => Math.min(255, Math.round(v * 255 / 168));
         shellEl.style.boxShadow = `0 0 32px rgb(${scale(msg.r||0)}, ${scale(msg.g||0)}, ${scale(msg.b||0)})`;
       } else if (msg.type === 'state') {
-        document.getElementById('mState').textContent = msg.state || 'idle';
+        const st = msg.state || 'idle';
+        document.getElementById('mState').textContent = STATE_ES[st] || st;
         if (msg.message) subtitleEl.textContent = msg.message;
       } else if (msg.type === 'speech_text') {
         subtitleEl.textContent = `${msg.role === 'user' ? 'Tú' : 'Gemini'}: ${msg.text}`;

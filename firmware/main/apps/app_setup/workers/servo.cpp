@@ -35,7 +35,7 @@ public:
         _title->setTextFont(&lv_font_montserrat_20);
         _title->setTextColor(lv_color_hex(0x7E7B9C));
         _title->align(LV_ALIGN_TOP_MID, 0, 13);
-        _title->setText("HOME POSITION:");
+        _title->setText("POSICION INICIAL:");
 
         _img                            = std::make_unique<Image>(lv_screen_active());
         _img_setup_stackchan_front_view = assets::get_image("setup_stackchan_front_view.bin");
@@ -46,7 +46,7 @@ public:
         apply_button_common_style(*_btn_next);
         _btn_next->align(LV_ALIGN_CENTER, 79, 73);
         _btn_next->setSize(120, 48);
-        _btn_next->label().setText("Continue");
+        _btn_next->label().setText("Continuar");
         _btn_next->label().setTextFont(&lv_font_montserrat_20);
         _btn_next->onClick().connect([this]() { _is_done = true; });
 
@@ -55,7 +55,7 @@ public:
         _info->setTextColor(lv_color_hex(0x26206A));
         _info->align(LV_ALIGN_TOP_LEFT, 185, 56);
         _info->setTextAlign(LV_TEXT_ALIGN_LEFT);
-        _info->setText("StackChan\nlooking\nstraight\nforward.");
+        _info->setText("StackChan\nmirando\nhacia\nadelante.");
     }
 
 private:
@@ -89,14 +89,14 @@ public:
         _btn_go_home = std::make_unique<Button>(*_panel);
         apply_button_common_style(*_btn_go_home);
         _btn_go_home->setSize(290, 70);
-        _btn_go_home->label().setText("Move To Home");
+        _btn_go_home->label().setText("Ir al centro");
         _btn_go_home->onClick().connect([this]() { _go_home_flag = true; });
 
         _btn_confirm = std::make_unique<Button>(*_panel);
         apply_button_common_style(*_btn_confirm);
         _btn_confirm->setSize(290, 80);
         _btn_confirm->setBgColor(lv_color_hex(0xFFDF9A));
-        _btn_confirm->label().setText("Set Current Position\nAs Home");
+        _btn_confirm->label().setText("Guardar posicion\ncomo centro");
         _btn_confirm->label().setTextAlign(LV_TEXT_ALIGN_CENTER);
         _btn_confirm->label().setTextColor(lv_color_hex(0x47330A));
         _btn_confirm->onClick().connect([this]() { _confirm_flag = true; });
@@ -105,7 +105,7 @@ public:
         apply_button_common_style(*_btn_reset_default);
         _btn_reset_default->setSize(290, 80);
         _btn_reset_default->setBgColor(lv_color_hex(0xBAE4BA));
-        _btn_reset_default->label().setText("Reset To Default\nHome Position");
+        _btn_reset_default->label().setText("Restablecer centro\nde fabrica");
         _btn_reset_default->label().setTextAlign(LV_TEXT_ALIGN_CENTER);
         _btn_reset_default->label().setTextColor(lv_color_hex(0x233B23));
         _btn_reset_default->onClick().connect([this]() { _reset_default_flag = true; });
@@ -113,7 +113,7 @@ public:
         _btn_quit = std::make_unique<Button>(*_panel);
         apply_button_common_style(*_btn_quit);
         _btn_quit->setSize(230, 55);
-        _btn_quit->label().setText("Done");
+        _btn_quit->label().setText("Listo");
         _btn_quit->onClick().connect([this]() { _is_done = true; });
 
         auto& motion = GetStackChan().motion();
@@ -208,7 +208,7 @@ public:
         _title->setTextFont(&lv_font_montserrat_20);
         _title->setTextColor(lv_color_hex(0x7E7B9C));
         _title->align(LV_ALIGN_TOP_MID, 0, 13);
-        _title->setText("SERVO TEST");
+        _title->setText("TEST DE SERVOS");
 
         _info = std::make_unique<Label>(lv_screen_active());
         _info->setWidth(280);
@@ -217,14 +217,14 @@ public:
         _info->align(LV_ALIGN_CENTER, 0, -18);
         _info->setTextAlign(LV_TEXT_ALIGN_CENTER);
         _info->setText(
-            "Put me on a flat stable surface\nand remove your hands.\n\nPower me via the bottom USB-C \nif needed. ");
+            "Colocame sobre una superficie plana\ny retira tus manos.\n\nConecta el USB-C inferior\nsi hace falta.");
 
         _btn_skip = std::make_unique<Button>(lv_screen_active());
         apply_button_common_style(*_btn_skip);
         _btn_skip->align(LV_ALIGN_CENTER, -72, 72);
         _btn_skip->setSize(112, 48);
         _btn_skip->setBgColor(lv_color_hex(0xD4D9E0));
-        _btn_skip->label().setText("Skip");
+        _btn_skip->label().setText("Omitir");
         _btn_skip->label().setTextFont(&lv_font_montserrat_20);
         _btn_skip->label().setTextColor(lv_color_hex(0x525064));
         _btn_skip->onClick().connect([this]() { _is_skip_clicked = true; });
@@ -233,7 +233,7 @@ public:
         apply_button_common_style(*_btn_start);
         _btn_start->align(LV_ALIGN_CENTER, 72, 72);
         _btn_start->setSize(112, 48);
-        _btn_start->label().setText("Start");
+        _btn_start->label().setText("Iniciar");
         _btn_start->label().setTextFont(&lv_font_montserrat_20);
         _btn_start->onClick().connect([this]() { _is_start_clicked = true; });
     }
@@ -273,7 +273,7 @@ public:
         _title->setTextFont(&lv_font_montserrat_20);
         _title->setTextColor(lv_color_hex(0x7E7B9C));
         _title->align(LV_ALIGN_TOP_MID, 0, 13);
-        _title->setText("SERVO TEST");
+        _title->setText("TEST DE SERVOS");
 
         _info = std::make_unique<Label>(lv_screen_active());
         _info->setWidth(280);
@@ -281,7 +281,7 @@ public:
         _info->setTextColor(lv_color_hex(0x26206A));
         _info->align(LV_ALIGN_CENTER, 0, -12);
         _info->setTextAlign(LV_TEXT_ALIGN_CENTER);
-        _info->setText("Preparing...");
+        _info->setText("Preparando...");
 
         auto& motion = GetStackChan().motion();
         motion.setAutoAngleSyncEnabled(true);
@@ -327,19 +327,19 @@ private:
             case Step::GoHome2:
             case Step::GoHome3:
             case Step::GoHome4:
-                _info->setText("Returning to\nthe home position...");
+                _info->setText("Volviendo a\nla posicion inicial...");
                 motion.goHome(_move_speed);
                 break;
             case Step::Left90:
-                _info->setText("Moving left...");
+                _info->setText("Girando izquierda...");
                 motion.moveWithSpeed(900, 0, _move_speed);
                 break;
             case Step::Right90:
-                _info->setText("Moving right...");
+                _info->setText("Girando derecha...");
                 motion.moveWithSpeed(-900, 0, _move_speed);
                 break;
             case Step::Up90:
-                _info->setText("Moving up...");
+                _info->setText("Mirando arriba...");
                 motion.moveWithSpeed(0, 900, _move_speed);
                 break;
         }
@@ -373,7 +373,7 @@ public:
         _title->setTextFont(&lv_font_montserrat_20);
         _title->setTextColor(lv_color_hex(0x7E7B9C));
         _title->align(LV_ALIGN_TOP_MID, 0, 13);
-        _title->setText("SERVO TEST");
+        _title->setText("TEST DE SERVOS");
 
         _info = std::make_unique<Label>(lv_screen_active());
         _info->setWidth(280);
@@ -381,14 +381,14 @@ public:
         _info->setTextColor(lv_color_hex(0x26206A));
         _info->align(LV_ALIGN_CENTER, 0, -16);
         _info->setTextAlign(LV_TEXT_ALIGN_CENTER);
-        _info->setText("Servo test completed.\n");
+        _info->setText("Test de servos completado.\n");
 
         _btn_retest = std::make_unique<Button>(lv_screen_active());
         apply_button_common_style(*_btn_retest);
         _btn_retest->align(LV_ALIGN_CENTER, -72, 67);
         _btn_retest->setSize(112, 48);
         _btn_retest->setBgColor(lv_color_hex(0xD4D9E0));
-        _btn_retest->label().setText("Retest");
+        _btn_retest->label().setText("Repetir");
         _btn_retest->label().setTextFont(&lv_font_montserrat_20);
         _btn_retest->label().setTextColor(lv_color_hex(0x525064));
         _btn_retest->onClick().connect([this]() { _is_retest_clicked = true; });
@@ -397,7 +397,7 @@ public:
         apply_button_common_style(*_btn_next);
         _btn_next->align(LV_ALIGN_CENTER, 72, 67);
         _btn_next->setSize(112, 48);
-        _btn_next->label().setText("Next");
+        _btn_next->label().setText("Siguiente");
         _btn_next->label().setTextFont(&lv_font_montserrat_20);
         _btn_next->onClick().connect([this]() { _is_next_clicked = true; });
     }
@@ -501,7 +501,7 @@ RgbTestWorker::RgbTestWorker()
     auto btn_quit = std::make_unique<Button>(*_panel);
     apply_button_common_style(*btn_quit);
     btn_quit->setSize(200, 50);
-    btn_quit->label().setText("Back");
+    btn_quit->label().setText("Volver");
     btn_quit->onClick().connect([this]() { _is_done = true; });
     _buttons.push_back(std::move(btn_quit));
 }

@@ -83,7 +83,7 @@ VolumeSetupWorker::VolumeSetupWorker()
     apply_button_common_style(*_btn_confirm);
     _btn_confirm->align(LV_ALIGN_CENTER, 0, 60);
     _btn_confirm->setSize(150, 50);
-    _btn_confirm->label().setText("Confirm");
+    _btn_confirm->label().setText("Confirmar");
     _btn_confirm->onClick().connect([this]() {
         _confirmed = true;
         _is_done   = true;
@@ -122,7 +122,7 @@ TimezoneWorker::TimezoneWorker()
     _panel->setRadius(0);
 
     _label = std::make_unique<uitk::lvgl_cpp::Label>(_panel->get());
-    _label->setText("Time Zone");
+    _label->setText("Zona horaria");
     _label->setTextFont(&lv_font_montserrat_16);
     _label->setTextColor(lv_color_hex(0x26206A));
     _label->align(LV_ALIGN_CENTER, 0, -100);
@@ -168,7 +168,7 @@ TimezoneWorker::TimezoneWorker()
     }
 
     _btn_confirm = std::make_unique<uitk::lvgl_cpp::Button>(_panel->get());
-    _btn_confirm->label().setText("ok");
+    _btn_confirm->label().setText("OK");
     _btn_confirm->label().setTextFont(&lv_font_montserrat_24);
     _btn_confirm->setSize(60, 110);
     _btn_confirm->align(LV_ALIGN_CENTER, 115, 40);
@@ -192,7 +192,7 @@ void TimezoneWorker::update()
             const auto& selected_option = _timezone_list[selected_id];
             GetHAL().setTimezone(selected_option.tz_posix);
 
-            view::pop_a_toast("Timezone Set", view::ToastType::Success);
+            view::pop_a_toast("Zona horaria guardada", view::ToastType::Success);
             mclog::tagInfo(_tag, "timezone set to: {}", selected_option.name);
         }
 
@@ -214,7 +214,7 @@ FactoryResetWorker::FactoryResetWorker(std::function<bool()> beforeResetAction)
 
     // Title
     _label_title = std::make_unique<uitk::lvgl_cpp::Label>(_panel->get());
-    _label_title->setText("Factory Reset");
+    _label_title->setText("Restablecer");
     _label_title->setTextFont(&lv_font_montserrat_24);
     _label_title->setTextColor(lv_color_hex(0x26206A));
     _label_title->align(LV_ALIGN_CENTER, 0, -80);
@@ -232,7 +232,7 @@ FactoryResetWorker::FactoryResetWorker(std::function<bool()> beforeResetAction)
     apply_button_common_style(*_btn_cancel);
     _btn_cancel->align(LV_ALIGN_CENTER, -72, 60);
     _btn_cancel->setSize(112, 48);
-    _btn_cancel->label().setText("Cancel");
+    _btn_cancel->label().setText("Cancelar");
     _btn_cancel->label().setTextFont(&lv_font_montserrat_20);
     _btn_cancel->onClick().connect([this]() { _cancel_flag = true; });
 
@@ -241,7 +241,7 @@ FactoryResetWorker::FactoryResetWorker(std::function<bool()> beforeResetAction)
     apply_button_common_style(*_btn_confirm);
     _btn_confirm->align(LV_ALIGN_CENTER, 72, 60);
     _btn_confirm->setSize(112, 48);
-    _btn_confirm->label().setText("Confirm");
+    _btn_confirm->label().setText("Confirmar");
     _btn_confirm->label().setTextFont(&lv_font_montserrat_20);
     _btn_confirm->onClick().connect([this]() { _confirm_flag = true; });
 
@@ -273,8 +273,8 @@ void FactoryResetWorker::update()
                 _confirm_count = 2;
                 _btn_cancel->removeState(LV_STATE_DISABLED);
                 _btn_confirm->removeState(LV_STATE_DISABLED);
-                _label_info->setText("Unbind failed.\nLocal settings kept.");
-                _btn_confirm->label().setText("Retry");
+                _label_info->setText("Fallo al desvincular.\nAjustes locales conservados.");
+                _btn_confirm->label().setText("Reintentar");
                 mclog::tagWarn(_tag, "Reset stopped: prerequisite failed; local settings kept");
                 return;
             }
@@ -284,7 +284,7 @@ void FactoryResetWorker::update()
             _btn_confirm.reset();
             _label_title.reset();
 
-            _label_info->setText("Factory Resetting...\nDo not turn off power.");
+            _label_info->setText("Restableciendo...\nNo apagues el equipo.");
             _label_info->align(LV_ALIGN_CENTER, 0, 0);
 
             GetHAL().lvglUnlock();
@@ -304,16 +304,16 @@ void FactoryResetWorker::update()
 void FactoryResetWorker::update_ui()
 {
     if (_confirm_count == 0) {
-        _label_info->setText("Reset all settings to factory default?\nThis cannot be undone.");
-        _btn_confirm->label().setText("Reset");
+        _label_info->setText("Restablecer ajustes de fabrica?\nNo se puede deshacer.");
+        _btn_confirm->label().setText("Borrar");
         _btn_confirm->setBgColor(lv_color_hex(0xFFB8B8));
     } else if (_confirm_count == 1) {
-        _label_info->setText("Are you absolutely sure?\nAll user data will be lost!");
-        _btn_confirm->label().setText("Yes");
+        _label_info->setText("Estas seguro?\nSe perderan todos tus datos!");
+        _btn_confirm->label().setText("Si");
         _btn_confirm->setBgColor(lv_color_hex(0xFF8888));
     } else if (_confirm_count == 2) {
-        _label_info->setText("Last Warning!\nPress Confirm to erase everything.");
-        _btn_confirm->label().setText("Confirm");
+        _label_info->setText("Ultimo aviso!\nPulsa Confirmar para borrar todo.");
+        _btn_confirm->label().setText("Confirmar");
         _btn_confirm->setBgColor(lv_color_hex(0xFF4444));
     }
 }

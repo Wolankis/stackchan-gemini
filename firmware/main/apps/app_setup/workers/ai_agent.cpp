@@ -57,7 +57,7 @@ XiaozhiPowerSavingWorker::XiaozhiPowerSavingWorker()
     _panel_idle_shutdown->removeFlag(LV_OBJ_FLAG_SCROLLABLE);
 
     _label_idle_title = std::make_unique<Label>(_panel_idle_shutdown->get());
-    _label_idle_title->setText("Automatically power off after being idle for:");
+    _label_idle_title->setText("Apagar automaticamente tras inactividad:");
     _label_idle_title->setWidth(280);
     _label_idle_title->setTextAlign(LV_TEXT_ALIGN_CENTER);
     _label_idle_title->setTextFont(&lv_font_montserrat_16);
@@ -90,7 +90,7 @@ XiaozhiPowerSavingWorker::XiaozhiPowerSavingWorker()
     _panel_charging->removeFlag(LV_OBJ_FLAG_SCROLLABLE);
 
     _label_charging_title = std::make_unique<Label>(_panel_charging->get());
-    _label_charging_title->setText("Allow auto power off while charging:");
+    _label_charging_title->setText("Permitir autoapagado mientras carga:");
     _label_charging_title->setTextFont(&lv_font_montserrat_16);
     _label_charging_title->setTextColor(lv_color_hex(0x26206A));
     _label_charging_title->setWidth(260);
@@ -112,7 +112,7 @@ XiaozhiPowerSavingWorker::XiaozhiPowerSavingWorker()
     apply_button_common_style(*_btn_confirm);
     _btn_confirm->align(LV_ALIGN_TOP_MID, 0, 326);
     _btn_confirm->setSize(290, 50);
-    _btn_confirm->label().setText("Confirm");
+    _btn_confirm->label().setText("Confirmar");
     _btn_confirm->onClick().connect([this]() { _confirm_flag = true; });
 
     update_idle_label();
@@ -139,7 +139,7 @@ void XiaozhiPowerSavingWorker::update()
 void XiaozhiPowerSavingWorker::update_idle_label()
 {
     if (_config.idleShutdownTimeSeconds == 0) {
-        _label_idle_value->setText("Off");
+        _label_idle_value->setText("Desactivado");
         return;
     }
 
@@ -185,7 +185,7 @@ XiaozhiGeneralWorker::XiaozhiGeneralWorker()
     _panel_general->removeFlag(LV_OBJ_FLAG_SCROLLABLE);
 
     _label_idle_motion_title = std::make_unique<Label>(_panel_general->get());
-    _label_idle_motion_title->setText("Idle movement frequency:");
+    _label_idle_motion_title->setText("Frecuencia de movimiento en reposo:");
     _label_idle_motion_title->setTextFont(&lv_font_montserrat_16);
     _label_idle_motion_title->setTextColor(lv_color_hex(0x26206A));
     _label_idle_motion_title->setWidth(260);
@@ -218,7 +218,7 @@ XiaozhiGeneralWorker::XiaozhiGeneralWorker()
     _panel_startup->removeFlag(LV_OBJ_FLAG_SCROLLABLE);
 
     _label_startup_title = std::make_unique<Label>(_panel_startup->get());
-    _label_startup_title->setText("Start AI Agent on boot:");
+    _label_startup_title->setText("Iniciar Agente IA al encender:");
     _label_startup_title->setTextFont(&lv_font_montserrat_16);
     _label_startup_title->setTextColor(lv_color_hex(0x26206A));
     _label_startup_title->setWidth(260);
@@ -240,7 +240,7 @@ XiaozhiGeneralWorker::XiaozhiGeneralWorker()
     apply_button_common_style(*_btn_confirm);
     _btn_confirm->align(LV_ALIGN_TOP_MID, 0, 326);
     _btn_confirm->setSize(290, 50);
-    _btn_confirm->label().setText("Confirm");
+    _btn_confirm->label().setText("Confirmar");
     _btn_confirm->onClick().connect([this]() { _confirm_flag = true; });
 
     update_idle_motion_label();

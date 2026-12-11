@@ -65,14 +65,14 @@ void WifiSetupWorker::update_state()
                 data.title->setTextFont(&lv_font_montserrat_20);
                 data.title->setTextColor(lv_color_hex(0x7E7B9C));
                 data.title->align(LV_ALIGN_TOP_MID, 0, 0);
-                data.title->setText("APP SETUP");
+                data.title->setText("CONFIGURAR APP");
 
                 data.info = std::make_unique<Label>(lv_screen_active());
                 data.info->setTextFont(&lv_font_montserrat_14);
                 data.info->setTextColor(lv_color_hex(0x26206A));
                 data.info->align(LV_ALIGN_TOP_MID, 0, 27);
                 data.info->setTextAlign(LV_TEXT_ALIGN_CENTER);
-                data.info->setText("Install \"StackChan World\" app\nand login to your M5Stack account");
+                data.info->setText("Instala la app \"StackChan World\"\ne inicia sesion en M5Stack");
 
                 std::string qrcode_text = "https://apps.apple.com/us/app/stackchan-world/id6756086326";
                 data.qrcode_ios         = std::make_unique<Qrcode>(lv_screen_active());
@@ -108,7 +108,7 @@ void WifiSetupWorker::update_state()
                 apply_button_common_style(*data.btn_next);
                 data.btn_next->align(LV_ALIGN_CENTER, 72, 91);
                 data.btn_next->setSize(112, 42);
-                data.btn_next->label().setText("Next");
+                data.btn_next->label().setText("Siguiente");
                 data.btn_next->onClick().connect([this]() { _state_app_download_data.next_clicked = true; });
 
                 data.btn_quit = std::make_unique<Button>(lv_screen_active());
@@ -116,7 +116,7 @@ void WifiSetupWorker::update_state()
                 data.btn_quit->align(LV_ALIGN_CENTER, -72, 91);
                 data.btn_quit->setSize(112, 42);
                 data.btn_quit->setBgColor(lv_color_hex(0xD4D9E0));
-                data.btn_quit->label().setText("Back");
+                data.btn_quit->label().setText("Volver");
                 data.btn_quit->label().setTextColor(lv_color_hex(0x525064));
                 data.btn_quit->onClick().connect([this]() { _state_app_download_data.quit_clicked = true; });
             }
@@ -176,7 +176,7 @@ void WifiSetupWorker::update_state()
                 data.info->setTextColor(lv_color_hex(0x26206A));
                 data.info->align(LV_ALIGN_BOTTOM_MID, 0, -26);
                 data.info->setTextAlign(LV_TEXT_ALIGN_CENTER);
-                data.info->setText("Look for me in the app\nto start setup.");
+                data.info->setText("Buscame en la app\npara configurar.");
 
                 auto& avatar = GetStackChan().avatar();
                 avatar.clearDecorators();

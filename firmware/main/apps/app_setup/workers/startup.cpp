@@ -28,7 +28,7 @@ StartupWorker::PageStartup::PageStartup()
     _btn_skip->align(LV_ALIGN_CENTER, -72, 67);
     _btn_skip->setSize(112, 48);
     _btn_skip->setBgColor(lv_color_hex(0xD4D9E0));
-    _btn_skip->label().setText("Skip");
+    _btn_skip->label().setText("Omitir");
     _btn_skip->label().setTextFont(&lv_font_montserrat_20);
     _btn_skip->label().setTextColor(lv_color_hex(0x525064));
     _btn_skip->onClick().connect([this]() { _is_skip_clicked = true; });
@@ -37,7 +37,7 @@ StartupWorker::PageStartup::PageStartup()
     apply_button_common_style(*_btn_start);
     _btn_start->align(LV_ALIGN_CENTER, 72, 67);
     _btn_start->setSize(112, 48);
-    _btn_start->label().setText("Start");
+    _btn_start->label().setText("Iniciar");
     _btn_start->label().setTextFont(&lv_font_montserrat_20);
     _btn_start->onClick().connect([this]() { _is_start_clicked = true; });
 
@@ -46,7 +46,7 @@ StartupWorker::PageStartup::PageStartup()
     _info->setTextColor(lv_color_hex(0x26206A));
     _info->align(LV_ALIGN_CENTER, 0, -30);
     _info->setTextAlign(LV_TEXT_ALIGN_CENTER);
-    _info->setText("Welcome!\nLet's get started.");
+    _info->setText("Bienvenido!\nVamos a empezar.");
 }
 
 StartupWorker::StartupWorker()

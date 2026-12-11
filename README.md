@@ -133,19 +133,21 @@ Requisitos: **[ESP-IDF v6.1](https://docs.espressif.com/projects/esp-idf/en/v6.1
    idf.py set-target esp32s3
    idf.py menuconfig
    ```
-   Entra en **`Gemini Live Bridge Configuration`** y configura:
-   - `Gemini Bridge WebSocket URL`: `ws://<IP-DE-TU-PC-O-SERVIDOR>:8765/ws/stackchan`
-   - `Gemini Bridge Auth Token`: opcional, si definiste `BRIDGE_AUTH_TOKEN` en `bridge/.env`
-   - `Enable onboard ST25R3916 NFC tag polling`: activado por defecto
-   - `Launch Gemini app automatically on boot`: opcional, si quieres que abra `GEMINI` directo al encender
+   Entra en **`Configuracion de Gemini Live Bridge`** y configura:
+   - `URL WebSocket del servidor Gemini Bridge`: `ws://<IP-DE-TU-PC-O-SERVIDOR>:8765/ws/stackchan`
+   - `Token de autenticacion del Bridge (opcional)`: si definiste `BRIDGE_AUTH_TOKEN` en `bridge/.env`
+   - `Activar lectura de etiquetas NFC (ST25R3916)`: activado por defecto
+   - `Abrir la app GEMINI automaticamente al encender`: opcional, para abrir `GEMINI` directo al encender
 3. **Compilar y flashear** conectado por USB-C:
    ```bash
    idf.py build flash monitor
    ```
 4. **Uso en el StackChan:**
-   - Conecta el Wi-Fi desde `SETUP` (si no lo tenías ya configurado).
+   - Conecta el Wi-Fi desde **`AJUSTES`** (en castellano, con `CONFIG_LANGUAGE_ES_ES=y` activado por defecto).
    - Selecciona **`GEMINI`** en el carrusel del launcher.
    - ¡Habla con él! Toca la pantalla para enviarle una foto manual, acaríciale la cabeza, agítalo o acércale una etiqueta NFC.
+
+> **Modelos Gemini soportados (`bridge/.env`):** por defecto usa **`gemini-4-live`** (con soporte de `GEMINI_THINKING_LEVEL=MINIMAL|LOW|MEDIUM|HIGH`). También puedes cambiar `GEMINI_MODEL` a `gemini-3.8-live`, `gemini-2.5-flash-native-audio-preview-12-2025` o `gemini-4-live-translate` (modo traductor simultáneo).
 
 ---
 

@@ -59,7 +59,7 @@ MicTestWorker::MicTestWorker()
     apply_button_common_style(*_btn_back);
     _btn_back->align(LV_ALIGN_CENTER, 0, 81);
     _btn_back->setSize(180, 50);
-    _btn_back->label().setText("Back");
+    _btn_back->label().setText("Volver");
     _btn_back->onClick().connect([this]() { _back_flag = true; });
 
     update_button_text();
@@ -125,7 +125,7 @@ void MicTestWorker::update()
     }
 
     if (_status == MicTestStatus::Failed && _error_message.empty()) {
-        _error_message = "Mic test failed";
+        _error_message = "Error de microfono";
     }
 
     update_button_text();
@@ -137,22 +137,22 @@ void MicTestWorker::update_button_text()
 {
     switch (_status) {
         case MicTestStatus::Starting:
-            _btn_test->label().setText("Starting...");
+            _btn_test->label().setText("Iniciando...");
             break;
         case MicTestStatus::Recording:
-            _btn_test->label().setText("Recording...");
+            _btn_test->label().setText("Grabando...");
             break;
         case MicTestStatus::Playing:
-            _btn_test->label().setText("Playing back...");
+            _btn_test->label().setText("Reproduciendo...");
             break;
         case MicTestStatus::Failed:
-            _btn_test->label().setText(_error_message.empty() ? "Mic test failed" : _error_message);
+            _btn_test->label().setText(_error_message.empty() ? "Error de microfono" : _error_message);
             break;
         case MicTestStatus::Done:
-            _btn_test->label().setText("Record Test");
+            _btn_test->label().setText("Grabar prueba");
             break;
         default:
-            _btn_test->label().setText("Record Test");
+            _btn_test->label().setText("Grabar prueba");
             break;
     }
 }

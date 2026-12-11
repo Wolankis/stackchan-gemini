@@ -348,7 +348,7 @@ private:
         if (!sock->Connect(uri.c_str())) {
             _connected = false;
             mclog::tagWarn(_tag, "Connect failed, will retry in 5s");
-            GetHAL().onGeminiState.emit("error", "Sin conexión al Bridge");
+            GetHAL().onGeminiState.emit("error", "Sin conexion al Bridge");
         }
     }
 
@@ -413,7 +413,7 @@ private:
             _camera_stream_enabled = doc["enabled"] | false;
             _camera_interval_ms    = std::clamp<uint32_t>(doc["interval_ms"] | 1500u, 800u, 10000u);
         } else if (type == "reminder_alert") {
-            std::string_view msg = doc["message"] | "¡Recordatorio!";
+            std::string_view msg = doc["message"] | "Recordatorio!";
             GetHAL().onGeminiReminder.emit(msg);
         }
     }
@@ -628,7 +628,7 @@ void Hal::startGeminiLiveService(std::function<void(std::string_view)> onStartLo
     startSntp();
 
     if (onStartLog) {
-        onStartLog("Connecting to\nGemini Bridge...");
+        onStartLog("Conectando a\nGemini Bridge...");
     }
 
     stopGeminiLiveService();

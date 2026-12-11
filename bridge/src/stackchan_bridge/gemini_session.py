@@ -86,7 +86,7 @@ class GeminiLiveSession:
         if self._settings.gemini_enable_google_search:
             tools.append({"google_search": {}})
 
-        return {
+        config: dict[str, Any] = {
             "response_modalities": ["AUDIO"],
             "system_instruction": self._settings.build_system_prompt(),
             "speech_config": {
@@ -100,6 +100,12 @@ class GeminiLiveSession:
             "output_audio_transcription": {},
             "tools": tools,
         }
+
+        thinking_level = self._settings.gemini_thinking_level.strip().upper()
+        if thinking_level in ("LOW", "MEDIUM", "HIGH"):
+            config["thinking_config"] = {"thinking_level": thinking_level}
+
+        return config
 
     async def _session_loop(self) -> None:
         try:

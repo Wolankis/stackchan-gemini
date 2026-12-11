@@ -19,7 +19,7 @@ using namespace setup_workers;
 AppSetup::AppSetup()
 {
     // 配置 App 名
-    setAppInfo().name = "SETUP";
+    setAppInfo().name = "AJUSTES";
     // 配置 App 图标
     static auto icon  = assets::get_image("icon_setup.bin");
     setAppInfo().icon = (void*)&icon;
@@ -46,45 +46,45 @@ void AppSetup::onOpen()
     _menu_sections = {
         {
             "Wi-Fi",
-            {{"Change Wi-Fi",
+            {{"Cambiar Wi-Fi",
               [&]() {
                   _destroy_menu    = true;
                   _need_warm_reset = true;
                   _worker          = std::make_unique<WifiSetupWorker>();
               }},
-             {"Testing service",
+             {"Probar red",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<NetworkTestWorker>();
               }}},
         },
         {
-            "Device",
-            {{"Brightness",
+            "Dispositivo",
+            {{"Brillo",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<BrightnessSetupWorker>();
               }},
-             {"Volume",
+             {"Volumen",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<VolumeSetupWorker>();
               }},
-             {"Timezone",
+             {"Zona horaria",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<TimezoneWorker>();
               }}},
         },
         {
-            "AI.Agent",
+            "Agente IA",
             {{"General",
               [&]() {
                   _destroy_menu    = true;
                   _need_warm_reset = true;
                   _worker          = std::make_unique<XiaozhiGeneralWorker>();
               }},
-             {"Power Saving",
+             {"Ahorro energia",
               [&]() {
                   _destroy_menu    = true;
                   _need_warm_reset = true;
@@ -92,26 +92,26 @@ void AppSetup::onOpen()
               }}},
         },
         {
-            "Hardware Test",
-            {{"Servo",
+            "Test Hardware",
+            {{"Servos",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<ZeroCalibrationWorker>();
               }},
-             {"Microphone",
+             {"Microfono",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<MicTestWorker>();
               }},
-             {"RGB Strip",
+             {"Tira LED RGB",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<RgbTestWorker>();
               }}},
         },
         {
-            "Account",
-            {{"Unbind & Reset",
+            "Cuenta",
+            {{"Desvincular",
               [&]() {
                   _destroy_menu    = true;
                   _need_warm_reset = true;
@@ -130,7 +130,7 @@ void AppSetup::onOpen()
                          _worker       = std::make_unique<FwVersionWorker>();
                      }
                  }},
-                {"Check for Updates",
+                {"Buscar updates",
                  [&]() {
                      _destroy_menu    = true;
                      _need_warm_reset = true;
@@ -144,8 +144,8 @@ void AppSetup::onOpen()
             },
         },
         {
-            "Apps",
-            {{"App visibility",
+            "Aplicaciones",
+            {{"Apps visibles",
               [&]() {
                   _destroy_menu = true;
                   _worker       = std::make_unique<FeatureToggleWorker>();

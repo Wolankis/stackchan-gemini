@@ -35,7 +35,7 @@ void FeatureToggleWorker::create_toggle_ui()
     _panel->setScrollbarMode(LV_SCROLLBAR_MODE_ACTIVE);
 
     _title = std::make_unique<Label>(_panel->get());
-    _title->setText("App visibility");
+    _title->setText("Apps visibles");
     _title->setTextFont(&lv_font_montserrat_20);
     _title->setTextColor(lv_color_hex(0x26206A));
 
@@ -52,13 +52,13 @@ void FeatureToggleWorker::create_toggle_ui()
     _reset_button = std::make_unique<Button>(_panel->get());
     _reset_button->setSize(280, 44);
     apply_button_common_style(*_reset_button);
-    _reset_button->label().setText("Reset");
+    _reset_button->label().setText("Restablecer");
     _reset_button->onClick().connect([this]() { _reset_requested = true; });
 
     _back_button = std::make_unique<Button>(_panel->get());
     _back_button->setSize(280, 44);
     apply_button_common_style(*_back_button);
-    _back_button->label().setText("Back");
+    _back_button->label().setText("Volver");
     _back_button->onClick().connect([this]() { _is_done = true; });
 }
 
@@ -68,14 +68,14 @@ void FeatureToggleWorker::refresh_rows()
         _toggle_rows_widgets[i]->set_state(_states[i]);
         _toggle_rows_widgets[i]->set_editable(_loaded);
     }
-    _reset_button->label().setText(_loaded ? "Reset" : "Retry");
+    _reset_button->label().setText(_loaded ? "Restablecer" : "Reintentar");
 }
 
 void FeatureToggleWorker::load_preferences()
 {
     _loaded = load_states(_states);
     refresh_rows();
-    _status->setText(_loaded ? HELP : "Unable to load preferences.\nTap Retry or Back.");
+    _status->setText(_loaded ? HELP : "No se pudieron cargar ajustes.\nPulsa Reintentar o Volver.");
 }
 
 bool FeatureToggleWorker::save_preferences(const ToggleStates& desired)

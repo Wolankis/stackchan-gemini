@@ -29,8 +29,12 @@ class BridgeSettings(BaseSettings):
     # Gemini Live API
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
     gemini_model: str = Field(
-        default="gemini-2.5-flash-native-audio-preview-12-2025",
+        default="gemini-4-live",
         alias="GEMINI_MODEL",
+    )
+    gemini_thinking_level: str = Field(
+        default="MINIMAL",
+        alias="GEMINI_THINKING_LEVEL",
     )
     gemini_voice: str = Field(default="Aoede", alias="GEMINI_VOICE")
     gemini_enable_google_search: bool = Field(

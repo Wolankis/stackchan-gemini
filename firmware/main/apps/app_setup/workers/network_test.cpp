@@ -54,7 +54,7 @@ NetworkTestWorker::NetworkTestWorker()
         return label;
     };
     _title = createLabel();
-    _title->setText("Testing service");
+    _title->setText("Prueba de red");
     _title->setTextFont(&lv_font_montserrat_24);
     _wifi    = createLabel();
     _xiaozhi = createLabel();
@@ -62,12 +62,12 @@ NetworkTestWorker::NetworkTestWorker()
     _retry   = std::make_unique<Button>(_panel->get());
     apply_button_common_style(*_retry);
     _retry->setSize(280, 44);
-    _retry->label().setText("Test Again");
+    _retry->label().setText("Probar de nuevo");
     _retry->onClick().connect([this]() { _retry_clicked = true; });
     _back = std::make_unique<Button>(_panel->get());
     apply_button_common_style(*_back);
     _back->setSize(280, 44);
-    _back->label().setText("Back");
+    _back->label().setText("Volver");
     _back->onClick().connect([this]() { _back_clicked = true; });
     _diagnostics.start();
     update();

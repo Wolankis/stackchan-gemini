@@ -1027,33 +1027,33 @@ menu "BLE prph Configuration"
 
 endmenu
 
-menu "Gemini Live Bridge Configuration"
+menu "Configuracion de Gemini Live Bridge"
 
     config GEMINI_BRIDGE_URL
-        string "Gemini Bridge WebSocket URL"
+        string "URL WebSocket del servidor Gemini Bridge"
         default "ws://192.168.1.100:8765/ws/stackchan"
         help
-            WebSocket URL of the StackChan Gemini Live Bridge server.
-            Example: ws://192.168.1.100:8765/ws/stackchan
+            URL WebSocket del servidor StackChan Gemini Live Bridge.
+            Ejemplo: ws://192.168.1.100:8765/ws/stackchan
 
     config GEMINI_BRIDGE_TOKEN
-        string "Gemini Bridge Auth Token (optional)"
+        string "Token de autenticacion del Bridge (opcional)"
         default ""
         help
-            Optional shared secret matching BRIDGE_AUTH_TOKEN in bridge/.env.
+            Secreto compartido opcional que debe coincidir con BRIDGE_AUTH_TOKEN en bridge/.env.
 
     config GEMINI_ENABLE_NFC
-        bool "Enable onboard ST25R3916 NFC tag polling"
+        bool "Activar lectura de etiquetas NFC (ST25R3916)"
         default y
         help
-            Poll the ST25R3916 NFC front-end over internal I2C (0x50) and emit
-            tag UIDs to Gemini Live Bridge.
+            Consulta el lector NFC ST25R3916 por el bus I2C interno (0x50) y envia
+            los UID de las tarjetas detectadas al servidor Gemini Live Bridge.
 
     config GEMINI_START_ON_BOOT
-        bool "Launch Gemini app automatically on boot"
+        bool "Abrir la app GEMINI automaticamente al encender"
         default n
         help
-            Automatically open AppGemini right after booting into the launcher.
+            Abre AppGemini de forma automatica nada mas iniciar el launcher.
 
 endmenu
 

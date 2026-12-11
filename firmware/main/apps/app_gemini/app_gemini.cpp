@@ -56,7 +56,7 @@ void AppGemini::onOpen()
     {
         LvglLockGuard lock;
         loading_page = std::make_unique<view::LoadingPage>(0x4285F4, 0x102347);
-        loading_page->setMessage("Starting Gemini Live...");
+        loading_page->setMessage("Iniciando Gemini Live...");
     }
 
     GetHAL().startGeminiLiveService([&](std::string_view msg) {
@@ -116,7 +116,7 @@ void AppGemini::onOpen()
     GetHAL().onGeminiSpeechText.connect([](std::string_view role, std::string_view text) {
         if (text.empty()) return;
         LvglLockGuard lvgl_lock;
-        std::string prefix = (role == "user") ? "You: " : "";
+        std::string prefix = (role == "user") ? "Tu: " : "";
         GetStackChan().addModifier(
             std::make_unique<TimedSpeechModifier>(prefix + std::string(text), 4500));
     });
